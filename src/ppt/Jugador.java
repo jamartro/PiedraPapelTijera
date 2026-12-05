@@ -12,6 +12,10 @@ public class Jugador implements Runnable{
     private final PrintWriter pw;
     private String nombre;
 
+    public String getNombre(){
+        return this.nombre;
+    }
+
     public Jugador(Socket s) throws IOException {
         this.s=s;
         this.br=new BufferedReader(new InputStreamReader(s.getInputStream()));
