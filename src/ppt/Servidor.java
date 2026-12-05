@@ -8,6 +8,7 @@ import java.util.concurrent.Executors;
 
 public class Servidor {
     protected static final int puerto = 6666;
+    private static Jugador esperando;
     public static void main(String[] args){
         ExecutorService pool = Executors.newCachedThreadPool();
         try(ServerSocket ss = new ServerSocket(puerto)){
@@ -20,6 +21,17 @@ public class Servidor {
         }
         catch (IOException e){
             e.printStackTrace();
+        }
+    }
+    public static synchronized void emparejar(Jugador jugador){
+        if(esperando==null){
+            esperando=jugador;
+            jugador.enviar("ESPERANDO");
+        } else {
+            Jugador rival = esperando;
+            esperando=null;
+            Partida partida = new Partida(jugador,rival);
+
         }
     }
 }

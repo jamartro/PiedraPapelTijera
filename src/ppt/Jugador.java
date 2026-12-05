@@ -30,6 +30,8 @@ public class Jugador implements Runnable{
                 return;
             }
             this.nombre=nombre.trim();
+
+            Servidor.emparejar(this);
         }
         catch (IOException e){
             e.printStackTrace();
