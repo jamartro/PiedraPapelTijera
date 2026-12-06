@@ -11,9 +11,16 @@ public class Jugador implements Runnable{
     private final BufferedReader br;
     private final PrintWriter pw;
     private String nombre;
+    private Partida partida;
 
     public String getNombre(){
         return this.nombre;
+    }
+    public Partida getPartida(){
+        return this.partida;
+    }
+    public void setPartida(Partida partida){
+        this.partida=partida;
     }
 
     public Jugador(Socket s) throws IOException {
@@ -36,6 +43,30 @@ public class Jugador implements Runnable{
             this.nombre=nombre.trim();
 
             Servidor.emparejar(this);
+
+            String linea;
+            while((linea=br.readLine())!=null){
+                linea=linea.trim();
+                if (linea.equals("PIEDRA") || linea.equals("PAPEL") || linea.equals("TIJERA")){
+                    Partida p = partida;
+                    if(p==null){
+                        enviar("ERROR");
+                    }
+                    else {
+                        p.jugar(this,linea);
+                    }
+                }
+                else if (linea.equals("SI") || linea.equals("NO")) {
+                    Partida p = partida;
+                    if (p == null) {
+                        enviar("ERROR");
+                    } else {
+                        p.revancha(this, linea.equals("SI"));
+                    }
+                } else {
+                    enviar("Comando no valido");
+                }
+            }
         }
         catch (IOException e){
             e.printStackTrace();

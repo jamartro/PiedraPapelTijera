@@ -3,6 +3,7 @@ package ppt;
 public class Partida {
     private final Jugador a;
     private final Jugador b;
+    private boolean terminada;
 
     public Partida(Jugador a,Jugador b){
         this.a=a;
@@ -16,7 +17,12 @@ public class Partida {
         b.enviar("JUGADA");
     }
 
-    public synchronized void jugar(){
+    public synchronized void jugar(Jugador jugador,String jugada){
+        if(terminada){
+            return;
+        }
+    }
+    public synchronized void revancha(Jugador jugador, boolean quiere){
 
     }
 

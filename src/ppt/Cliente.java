@@ -20,11 +20,48 @@ public class Cliente {
             pw.println(nombre);
             String linea;
             while ((linea=br.readLine())!=null){
+                String[] p = linea.split(" ");
+                String tipo = p[0];
+                if (tipo.equals("ESPERANDO")){
+                    System.out.println("Esperando a que se conecte un rival");
+                }
+                else if(tipo.equals("PARTIDA")){
+                    System.out.println("Empieza la partida");
+                }
+                else if(tipo.equals("JUGADA")){
+                    pw.println(jugada(sc));
+                }
+                else if(tipo.equals("ESPERA")){
+                    System.out.println("Esperando la jugada del rival");
+                }
+                else if(tipo.equals("RESULTADO")){
 
+                }
             }
         }
         catch (IOException e){
             e.printStackTrace();
+        }
+    }
+
+    private static String jugada(Scanner sc){
+        while (true){
+            System.out.print("1 = Piedra, 2 = Papel, 3 = Tijera: ");
+            String s = sc.nextLine();
+            if(s==null){
+                return "SALIR";
+            }
+            s=s.trim();
+            if(s.equals("1")){
+                return "PIEDRA";
+            }
+            else if(s.equals("2")){
+                return "PAPEL";
+            }
+            else if(s.equals("3")){
+                return "TIJERA";
+            }
+            System.out.println("Escribe 1, 2 o 3");
         }
     }
 }
