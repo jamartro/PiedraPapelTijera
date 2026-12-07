@@ -50,26 +50,28 @@ public class Jugador implements Runnable{
                 if (linea.equals("PIEDRA") || linea.equals("PAPEL") || linea.equals("TIJERA")){
                     Partida p = partida;
                     if(p==null){
-                        enviar("ERROR");
+                        enviar("ERROR Todavía no hay rival");
                     }
                     else {
                         p.jugar(this,linea);
                     }
                 }
-                else if (linea.equals("SI") || linea.equals("NO")) {
-                    Partida p = partida;
-                    if (p == null) {
-                        enviar("ERROR");
-                    } else {
-                        p.revancha(this, linea.equals("SI"));
-                    }
-                } else {
-                    enviar("Comando no valido");
+                else {
+                    enviar("ERROR Comando no valido");
                 }
             }
         }
         catch (IOException e){
             e.printStackTrace();
+        }
+        finally {
+            Servidor.salir(this);
+            try {
+                s.close();
+            }
+            catch (IOException e){
+                e.printStackTrace();
+            }
         }
     }
 }

@@ -4,6 +4,8 @@ public class Partida {
     private final Jugador a;
     private final Jugador b;
     private boolean terminada;
+    private String jugadaA;
+    private String jugadaB;
 
     public Partida(Jugador a,Jugador b){
         this.a=a;
@@ -21,9 +23,40 @@ public class Partida {
         if(terminada){
             return;
         }
+        if (jugador == a) {
+            if (jugadaA != null) {
+                jugador.enviar("ERROR Ya has jugado en esta ronda");
+                return;
+            }
+            jugadaA = jugada;
+        } else {
+            if (jugadaB != null) {
+                jugador.enviar("ERROR Ya has jugado en esta ronda");
+                return;
+            }
+            jugadaB = jugada;
+        }
+        if (jugadaA == null || jugadaB == null){
+            jugador.enviar("ESPERA");
+            return;
+        }
+        int ganador = comparar(jugadaA, jugadaB);
+        a.enviar("RESULTADO " + jugadaA + " " + jugadaB + " " + texto(ganador, 1));
+        b.enviar("RESULTADO " + jugadaB + " " + jugadaA + " " + texto(ganador, 2));
+        terminada = true;
     }
-    public synchronized void revancha(Jugador jugador, boolean quiere){
-
+    public synchronized void abandono(Jugador jugador){
+        if(terminada){
+            return;
+        }
+        terminada=true;
+        Jugador rival;
+        if (jugador == a) {
+            rival = b;
+        } else {
+            rival = a;
+        }
+        rival.enviar("ABANDONO");
     }
 
     private static int comparar(String x, String y){

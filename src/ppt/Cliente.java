@@ -20,7 +20,7 @@ public class Cliente {
             pw.println(nombre);
             String linea;
             while ((linea=br.readLine())!=null){
-                String[] p = linea.split(" ");
+                String[] p = linea.split(" ",2);
                 String tipo = p[0];
                 if (tipo.equals("ESPERANDO")){
                     System.out.println("Esperando a que se conecte un rival");
@@ -35,7 +35,24 @@ public class Cliente {
                     System.out.println("Esperando la jugada del rival");
                 }
                 else if(tipo.equals("RESULTADO")){
-
+                    String[] r = linea.split(" ");
+                    System.out.println("Tú: "+r[1]+"  -  Rival: "+r[2]);
+                    if (r[3].equals("EMPATE")) {
+                        System.out.println("Empate");
+                    }
+                    else if(r[3].equals("GANAS")){
+                        System.out.println("Has ganado");
+                    }
+                    else{
+                        System.out.println("Has perdido");
+                    }
+                    System.out.println("Fin de la partida. Vuelve a ejecutar el cliente para jugar otra.");
+                    return;
+                } else if (tipo.equals("ABANDONO")) {
+                    System.out.println("Tu rival se ha desconectado. Fin de la partida.");
+                    return;
+                } else if (tipo.equals("ERROR")) {
+                    System.out.println("Error: " + p[1]);
                 }
             }
         }
